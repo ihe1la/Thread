@@ -1,4 +1,12 @@
 <?php
+// PHP built-in server (local dev only): serve uploaded/static files
+// directly, mirroring Apache's RewriteCond !-f behaviour.
+if (PHP_SAPI === 'cli-server') {
+    $static = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    if (is_file($static)) {
+        return false;
+    }
+}
 require_once __DIR__ . '/src/config.php';
 require_once __DIR__ . '/src/Database.php';
 require_once __DIR__ . '/src/Security.php';
@@ -37,6 +45,16 @@ try {
     elseif (preg_match('/^\/api\/admin/', $uri)) {
         require __DIR__ . '/src/controllers/AdminController.php';
         $controller = new AdminController($db, $security);
+        $controller->handleRequest($method);
+    }
+    elseif (preg_match('/^\/api\/upload/', $uri)) {
+        require __DIR__ . '/src/controllers/UploadController.php';
+        $controller = new UploadController($db, $security);
+        $controller->handleRequest($method);
+    }
+    elseif (preg_match('/^\/api\/webhook/', $uri)) {
+        require __DIR__ . '/src/controllers/WebhookController.php';
+        $controller = new WebhookController($db, $security);
         $controller->handleRequest($method);
     }
     elseif (preg_match('/^\/api\/oauth/', $uri)) {

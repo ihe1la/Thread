@@ -45,7 +45,10 @@ class UserController {
             $token = base64_encode(json_encode([
                 'user_id' => $user['id'],
                 'username' => $user['username'],
-                'is_admin' => $user['is_admin'],
+                // PDO/MySQL returns "0"/"1" strings; cast so the frontend
+                // does not treat "0" as truthy. (Token itself is unsigned
+                // by design — that is one of the lab's bugs.)
+                'is_admin' => (bool)(int)$user['is_admin'],
                 'exp' => time() + 3600
             ]));
             

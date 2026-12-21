@@ -11,13 +11,27 @@ class ImageService {
     public function createThumbnail($file) {
         $this->security->validateImageUpload($file);
         
+        if (!is_dir($this->uploadsDir)) {
+            mkdir($this->uploadsDir, 0775, true);
+        }
         $source = $file['tmp_name'];
         $filename = uniqid() . '_thumb_' . basename($file['name']);
         $destination = $this->uploadsDir . $filename;
-        
-        list($width, $height) = getimagesize($source);
+
+        // SVG is stored raw (that is the lab bug when the toggle allows
+        // it) and getimagesize() cannot parse it, so handle it first.
+        if ($file['type'] === 'image/svg+xml') {
+            move_uploaded_file($file['tmp_name'], $destination);
+            return $filename;
+        }
+
+        $size = getimagesize($source);
+        if ($size === false) {
+            throw new Exception('Invalid image data');
+        }
+        list($width, $height) = $size;
         $thumbWidth = 200;
-        $thumbHeight = floor($height * ($thumbWidth / $width));
+        $thumbHeight = max(1, (int)floor($height * ($thumbWidth / $width)));
         
         $thumb = imagecreatetruecolor($thumbWidth, $thumbHeight);
         
@@ -31,10 +45,6 @@ class ImageService {
             case 'image/gif':
                 $source = imagecreatefromgif($source);
                 break;
-            case 'image/svg+xml':
-                // SVG doesn't need resizing
-                move_uploaded_file($file['tmp_name'], $destination);
-                return $filename;
             default:
                 throw new Exception('Unsupported image type');
         }

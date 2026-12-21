@@ -46,11 +46,12 @@ class ThreadController {
         $title = $this->security->sanitizeInput($data['title']);
         $content = $this->security->sanitizeInput($data['content']);
         
-        $sql = "INSERT INTO threads (user_id, title, content) VALUES (:user_id, :title, :content)";
+        $sql = "INSERT INTO threads (user_id, title, content, image_path) VALUES (:user_id, :title, :content, :image_path)";
         $this->db->query($sql, [
             'user_id' => 1, // TODO: Get from authenticated user
             'title' => $title,
-            'content' => $content
+            'content' => $content,
+            'image_path' => $data['image_path'] ?? null
         ]);
         
         http_response_code(201);

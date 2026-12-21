@@ -38,10 +38,10 @@ CREATE TABLE oauth_clients (
 
 -- Insert seed data
 INSERT INTO users (username, password, is_admin) VALUES
-('admin', '$2y$10$8Ux8YwSBzO5QWxETfM2COuSkr1TVs3U3XhP1ymkF6tZRkL1DAaZ0y', TRUE),  -- password: admin123
-('alice', '$2y$10$vB/nLBqwxB.Vh0PVZwuJx.oPUE3B6FEn1aBniOAV3GJQbf2TtXB2O', FALSE), -- password: alice123
-('bob', '$2y$10$XK3kJq5zAhJvX0QhQZR8wezWf0N3C5s5C.e/ZGGz.MRPF8QqRE/4q', FALSE),   -- password: bob123
-('chuck', '$2y$10$YLW8FQg0Xb/EX5Kn.sbRIOqlXxY3GC8kU4kPFz3wvZ2uV9g2AXDNy', FALSE); -- password: chuck123
+('admin', '$2y$10$qn2.4PKFcc38kDNFTKwxJeJU8ZJIu2vhKUUvn4fraVv1p2tu0iJLq', TRUE),  -- password: admin123
+('alice', '$2y$10$ViF5QBkWwpKA0qOXBDgDzuM5xr3W6DdEg09aMI0NGogfS4sEYMzQS', FALSE), -- password: alice123
+('bob', '$2y$10$svbe4XaPx.RSb5iTByAHBurf7RalnUdPlDbwIzfv1eQcDLzRGeQAW', FALSE),   -- password: bob123
+('chuck', '$2y$10$DhdI2/spOVsOhFxzEF.7N.8r3mIHTnrOzSQh0Vz5RQm4JXrcStO9a', FALSE); -- password: chuck123
 
 INSERT INTO security_toggles 
 (sanitization_level, allow_svg_upload, allow_external_fetch, csp_enabled, require_strict_redirect_match) 

@@ -24,6 +24,11 @@ class AdminController {
     
     private function getSecurityToggles() {
         $toggles = $this->db->getSecurityToggles();
+        // PDO/MySQL returns "0"/"1" strings; cast to real booleans so
+        // checkboxes do not render "0" as checked.
+        foreach (['allow_svg_upload', 'allow_external_fetch', 'csp_enabled', 'require_strict_redirect_match'] as $key) {
+            $toggles[$key] = (bool)(int)$toggles[$key];
+        }
         echo json_encode($toggles);
     }
     
@@ -34,10 +39,10 @@ class AdminController {
         $toggles = [
             'sanitization_level' => in_array($data['sanitization_level'], ['none', 'basic', 'strict']) 
                 ? $data['sanitization_level'] : 'strict',
-            'allow_svg_upload' => (bool)$data['allow_svg_upload'],
-            'allow_external_fetch' => (bool)$data['allow_external_fetch'],
-            'csp_enabled' => (bool)$data['csp_enabled'],
-            'require_strict_redirect_match' => (bool)$data['require_strict_redirect_match']
+            'allow_svg_upload' => (int)(bool)($data['allow_svg_upload'] ?? false),
+            'allow_external_fetch' => (int)(bool)($data['allow_external_fetch'] ?? false),
+            'csp_enabled' => (int)(bool)($data['csp_enabled'] ?? false),
+            'require_strict_redirect_match' => (int)(bool)($data['require_strict_redirect_match'] ?? false)
         ];
         
         $this->db->updateSecurityToggles($toggles);

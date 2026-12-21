@@ -1,20 +1,26 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { createThread } from '../services/api';
+import { createThread, uploadImage } from '../services/api';
 
 function CreateThread() {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [image, setImage] = useState(null);
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await createThread(title, content);
+      let imagePath = null;
+      if (image) {
+        const uploaded = await uploadImage(image);
+        imagePath = uploaded.data.filename;
+      }
+      await createThread(title, content, imagePath);
       navigate('/threads');
     } catch (err) {
-      setError('Error creating thread');
+      setError(err.response?.data?.error || 'Error creating thread');
     }
   };
 
@@ -42,6 +48,15 @@ function CreateThread() {
               onChange={(e) => setContent(e.target.value)}
               rows="5"
               required
+            />
+          </div>
+          <div className="mb-3">
+            <label className="form-label">Image (optional):</label>
+            <input
+              type="file"
+              className="form-control"
+              accept="image/jpeg,image/png,image/gif,image/svg+xml"
+              onChange={(e) => setImage(e.target.files[0] || null)}
             />
           </div>
           <button type="submit" className="btn btn-primary">Create Thread</button>

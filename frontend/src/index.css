@@ -1,0 +1,27 @@
+/* Minimal local styling (no CDN, so the lab works offline / isolated). */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f7f9; color: #16181d; }
+.container { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.mt-4 { margin-top: 1.5rem; } .mt-2 { margin-top: .5rem; } .mb-1 { margin-bottom: .25rem; } .mb-3 { margin-bottom: 1rem; }
+.navbar { background: #16181d; padding: .7rem 0; }
+.navbar .container { display: flex; align-items: center; gap: 1rem; }
+.navbar-brand { color: #fff; font-weight: 700; text-decoration: none; }
+.navbar-nav { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.navbar-nav.ms-auto { margin-left: auto; }
+.nav-link { color: #cfd3da; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+.navbar-toggler { display: none; }
+.collapse { display: flex; flex: 1; align-items: center; }
+.card { background: #fff; border: 1px solid #e2e5ea; border-radius: 10px; }
+.card-body { padding: 1.25rem; }
+.form-label { display: block; margin-bottom: .35rem; font-weight: 600; }
+.form-control, .form-select { width: 100%; padding: .55rem .7rem; border: 1px solid #c9ced6; border-radius: 8px; font: inherit; }
+.form-check { display: flex; gap: .5rem; align-items: center; }
+.form-check .form-label { margin: 0; font-weight: 400; }
+.btn { display: inline-block; padding: .55rem 1rem; border: 0; border-radius: 8px; cursor: pointer; font: inherit; }
+.btn-primary { background: #16181d; color: #fff; }
+.alert { padding: .7rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.alert-danger { background: #fde8e8; color: #7a1212; }
+.alert-success { background: #e4f6e8; color: #14532d; }
+.list-group { display: grid; gap: .75rem; }
+.list-group-item { background: #fff; border: 1px solid #e2e5ea; border-radius: 10px; padding: 1rem; }
+.img-fluid { max-width: 100%; height: auto; }

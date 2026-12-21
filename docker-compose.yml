@@ -1,17 +1,18 @@
-version: '3.8'
-
+# Thread — Hackerboard (deliberately vulnerable lab)
+# Ports bind to 127.0.0.1 only: never expose this stack to a public network.
 services:
   api:
-    build: 
+    build:
       context: ./api
       dockerfile: Dockerfile
     ports:
-      - "8000:80"
+      - "127.0.0.1:8000:80"
     volumes:
       - ./api:/var/www/html
       - ./api/uploads:/var/www/html/uploads
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       - DB_HOST=db
       - DB_USER=hackerboard
@@ -22,7 +23,7 @@ services:
   db:
     image: mysql:8.0
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     environment:
       - MYSQL_ROOT_PASSWORD=rootpass
       - MYSQL_DATABASE=hackerboard
@@ -31,18 +32,25 @@ services:
     volumes:
       - ./db/init:/docker-entrypoint-initdb.d
       - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       - ./frontend:/app
       - /app/node_modules
     environment:
-      - REACT_APP_API_URL=http://localhost:8080
+      # Browser-side URL: must match the host port the api publishes (8000).
+      - REACT_APP_API_URL=http://localhost:8000
+      - HOST=0.0.0.0
     depends_on:
       - api
 

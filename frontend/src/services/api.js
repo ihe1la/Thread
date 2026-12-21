@@ -25,8 +25,20 @@ export const getThreads = () => {
   return api.get('/api/threads');
 };
 
-export const createThread = (title, content) => {
-  return api.post('/api/threads', { title, content });
+export const createThread = (title, content, imagePath) => {
+  return api.post('/api/threads', { title, content, image_path: imagePath || null });
+};
+
+export const uploadImage = (file) => {
+  const form = new FormData();
+  form.append('image', file);
+  return api.post('/api/upload', form, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  });
+};
+
+export const fetchWebhook = (url) => {
+  return api.post('/api/webhook/fetch', { url });
 };
 
 export const getSecurityToggles = () => {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getSecurityToggles, updateSecurityToggles } from '../services/api';
+import { getSecurityToggles, updateSecurityToggles, fetchWebhook } from '../services/api';
 
 function AdminPanel() {
   const [toggles, setToggles] = useState({
@@ -11,6 +11,8 @@ function AdminPanel() {
   });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [webhookUrl, setWebhookUrl] = useState('');
+  const [webhookResult, setWebhookResult] = useState('');
 
   useEffect(() => {
     const fetchToggles = async () => {
@@ -34,6 +36,18 @@ function AdminPanel() {
     } catch (err) {
       setError('Error updating security toggles');
       setSuccess('');
+    }
+  };
+
+  const handleWebhookFetch = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetchWebhook(webhookUrl);
+      setWebhookResult(response.data.body);
+      setError('');
+    } catch (err) {
+      setWebhookResult('');
+      setError(err.response?.data?.error || 'Webhook fetch failed');
     }
   };
 
@@ -99,6 +113,24 @@ function AdminPanel() {
 
           <button type="submit" className="btn btn-primary">Update Security Settings</button>
         </form>
+        <hr />
+        <h4>Webhook fetch test</h4>
+        <p>Fetches a URL server-side. Requires "Allow External Fetch" above.</p>
+        <form onSubmit={handleWebhookFetch}>
+          <div className="mb-3">
+            <label className="form-label">URL:</label>
+            <input
+              type="url"
+              className="form-control"
+              placeholder="http://localhost/api/users"
+              value={webhookUrl}
+              onChange={(e) => setWebhookUrl(e.target.value)}
+              required
+            />
+          </div>
+          <button type="submit" className="btn btn-primary">Fetch</button>
+        </form>
+        {webhookResult && <pre className="mt-2">{webhookResult}</pre>}
       </div>
     </div>
   );
